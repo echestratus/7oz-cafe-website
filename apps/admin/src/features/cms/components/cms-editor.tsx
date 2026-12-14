@@ -203,6 +203,11 @@ export function CmsEditor({ slug }: CmsEditorProps) {
                 Save draft
               </button>
             </div>
+            {section.code === 'testimonials' && slug === 'homepage' ? (
+              <p id={`${section.id}-review-order`} className="mb-3 text-sm text-text-secondary">
+                Add new reviews at the end of the items list. The homepage shows the newest first.
+              </p>
+            ) : null}
             <textarea
               value={sectionDrafts[section.id] ?? ''}
               onChange={(event) =>
@@ -211,6 +216,11 @@ export function CmsEditor({ slug }: CmsEditorProps) {
               rows={12}
               className="w-full rounded-[12px] border border-border bg-background px-3 py-3 font-mono text-xs leading-relaxed outline-none focus:border-primary"
               aria-label={`${section.label} JSON content`}
+              aria-describedby={
+                section.code === 'testimonials' && slug === 'homepage'
+                  ? `${section.id}-review-order`
+                  : undefined
+              }
             />
           </section>
         ))}

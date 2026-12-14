@@ -1,10 +1,8 @@
 import { Container } from '@/components/ui/container';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionIntro } from '@/components/ui/section-intro';
-import {
-  TestimonialCard,
-  type TestimonialItem,
-} from '@/features/home/components/testimonial-card';
+import { TestimonialCard, type TestimonialItem } from '@/features/home/components/testimonial-card';
+import { TestimonialsGrid } from '@/features/home/components/testimonials-grid';
 import { asString } from '@/services/cms';
 
 interface TestimonialsSectionProps {
@@ -43,13 +41,11 @@ export function TestimonialsSection({ data }: TestimonialsSectionProps) {
     'Players, ministers, and visiting friends — in their own words.',
   );
   const rawItems = Array.isArray(data.items) ? data.items : [];
+  // CMS entries are appended in publication order, including entries without dates.
   const items = rawItems
     .map(parseTestimonialItem)
-    .filter((item): item is TestimonialItem => item !== null);
-
-  if (items.length === 0) {
-    return null;
-  }
+    .filter((item): item is TestimonialItem => item !== null)
+    .reverse();
 
   const [featuredItem, ...otherItems] = items;
   if (!featuredItem) {
@@ -60,30 +56,15 @@ export function TestimonialsSection({ data }: TestimonialsSectionProps) {
     <section className="section-pad border-y border-border bg-surface-secondary/60">
       <Container>
         <Reveal className="mb-16">
-          <SectionIntro
-            eyebrow="Guests"
-            title={heading}
-            description={description}
-            align="center"
-          />
+          <SectionIntro eyebrow="Guests" title={heading} description={description} align="center" />
         </Reveal>
 
-        {otherItems.length === 0 ? (
+        <div className="space-y-12 md:space-y-16">
           <div className="mx-auto max-w-4xl">
             <TestimonialCard item={featuredItem} featured />
           </div>
-        ) : (
-          <div className="space-y-16">
-            <div className="mx-auto max-w-4xl">
-              <TestimonialCard item={featuredItem} featured />
-            </div>
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {otherItems.map((item, index) => (
-                <TestimonialCard key={`${item.name}-${index}`} item={item} delay={index * 0.06} />
-              ))}
-            </div>
-          </div>
-        )}
+          {otherItems.length > 0 ? <TestimonialsGrid items={otherItems} /> : null}
+        </div>
       </Container>
     </section>
   );

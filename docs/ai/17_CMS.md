@@ -175,6 +175,10 @@ Manage:
 - Avatar
 - Display Order
 
+Add new homepage testimonials to the end of the `items` array. Guest Voices
+displays the array in reverse publication order, featuring the newest review
+and revealing older reviews three at a time.
+
 Approval workflow supported.
 
 ---

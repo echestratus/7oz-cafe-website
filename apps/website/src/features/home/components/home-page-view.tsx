@@ -118,6 +118,14 @@ const fallbackTestimonials = {
       avatarSrc: '/assets/reviews/nauru-guests.webp',
       videoSrc: '/assets/reviews/nauru-guests.mp4',
     },
+    {
+      name: 'Dr. Luc Biale',
+      role: 'Professor of Hospitality and AI',
+      review:
+        'I got to try some Indonesian coffee tonight, which was prepared by a lady from Sunda in Indonesia who did a fantastic barista job by doing this café latte for me.',
+      avatarSrc: '/assets/reviews/dr-luc-biale.webp',
+      videoSrc: '/assets/reviews/dr-luc-biale.mp4',
+    },
   ],
 };
 
